@@ -1,0 +1,773 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduTrack | Ultimate Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+:root {
+    --bg: #080b18;
+    --panel: rgba(22, 28, 53, .78);
+    --text: #f5f5ff;
+    --muted: #9ca7c7;
+    --purple: #9271ff;
+    --blue: #41c9ff;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: .4s;
+}
+
+body.light {
+    --bg: #eef0ff;
+    --panel: rgba(255,255,255,.85);
+    --text: #171a35;
+    --muted: #68708c;
+}
+
+.ambient {
+    position: fixed;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: .27;
+    z-index: -1;
+    animation: float 9s infinite alternate ease-in-out;
+}
+
+.glow1 {
+    background: #714cff;
+    top: -130px;
+    left: -100px;
+}
+
+.glow2 {
+    background: #00bfff;
+    bottom: -150px;
+    right: -100px;
+    animation-delay: 2s;
+}
+
+@keyframes float {
+    to { transform: translate(80px,70px) scale(1.2); }
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 250px;
+    height: 100vh;
+    padding: 30px 20px;
+    background: rgba(15,19,39,.9);
+    border-right: 1px solid rgba(255,255,255,.08);
+    backdrop-filter: blur(20px);
+    z-index: 5;
+}
+
+.brand {
+    font-size: 25px;
+    font-weight: 900;
+    color: #ad96ff;
+    margin-bottom: 50px;
+}
+
+.brand span {
+    color: white;
+}
+
+.menu-title {
+    color: #737e9e;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin: 25px 10px 12px;
+}
+
+.sidebar a {
+    display: block;
+    color: #abb3d0;
+    text-decoration: none;
+    padding: 15px;
+    margin: 8px 0;
+    border-radius: 12px;
+    transition: .3s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: linear-gradient(100deg,#795bff,#4775ff);
+    color: white;
+    transform: translateX(5px);
+    box-shadow: 0 5px 25px #795bff40;
+}
+
+.sidebar button {
+    width: 100%;
+    margin-top: 35px;
+    padding: 13px;
+    border: 1px solid #48466e;
+    background: transparent;
+    color: white;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.main {
+    margin-left: 250px;
+    padding: 35px 45px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.topbar p {
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+.avatar {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg,#a276ff,#32c9ff);
+    font-weight: 900;
+    box-shadow: 0 0 25px #8c65ff80;
+}
+
+.hero {
+    margin: 40px 0 30px;
+    padding: 35px;
+    border-radius: 25px;
+    background: linear-gradient(115deg,#6549d9,#3b64d9,#147aab);
+    background-size: 200% 200%;
+    animation: gradient 8s ease infinite;
+    position: relative;
+    overflow: hidden;
+}
+
+@keyframes gradient {
+    0%,100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+.hero h1 {
+    font-size: clamp(26px,4vw,39px);
+    font-weight: 900;
+}
+
+.hero p {
+    margin-top: 12px;
+    color: #e2e4ff;
+    line-height: 1.7;
+}
+
+.hero button {
+    margin-top: 22px;
+    padding: 13px 23px;
+    background: white;
+    color: #5543bb;
+    border: 0;
+    border-radius: 10px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.hero button:hover {
+    transform: scale(1.07);
+}
+
+.hero::after {
+    content: "✦";
+    position: absolute;
+    right: 10%;
+    top: 10px;
+    font-size: 150px;
+    opacity: .2;
+    animation: rotate 15s linear infinite;
+}
+
+@keyframes rotate {
+    to { transform: rotate(360deg); }
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 30px 0 18px;
+}
+
+.section-heading small {
+    color: var(--muted);
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 18px;
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid rgba(151,139,255,.18);
+    backdrop-filter: blur(18px);
+    border-radius: 20px;
+    padding: 24px;
+    transition: .4s;
+    animation: reveal .8s both;
+}
+
+.card:hover {
+    transform: translateY(-9px) scale(1.02);
+    border-color: #9b83ff;
+    box-shadow: 0 15px 40px #795bff25;
+}
+
+.card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 15px;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+    background: #7659ff25;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.card h2 {
+    font-size: 32px;
+    margin-top: 10px;
+}
+
+.card small {
+    color: #65dfb2;
+    display: block;
+    margin-top: 9px;
+}
+
+.middle {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 20px;
+    margin-top: 22px;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid rgba(151,139,255,.17);
+    border-radius: 20px;
+    padding: 26px;
+    backdrop-filter: blur(15px);
+}
+
+.panel h2 {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.circle-wrap {
+    display: grid;
+    place-items: center;
+    padding: 12px;
+}
+
+.circle {
+    width: 175px;
+    height: 175px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: conic-gradient(#9b7aff 0deg, #35caff 0deg, #303550 0deg);
+    transition: 1.5s;
+    position: relative;
+}
+
+.circle::before {
+    content: "";
+    position: absolute;
+    width: 137px;
+    height: 137px;
+    border-radius: 50%;
+    background: #171b35;
+}
+
+body.light .circle::before {
+    background: white;
+}
+
+.circle-content {
+    position: relative;
+    text-align: center;
+}
+
+.circle-content strong {
+    font-size: 32px;
+}
+
+.circle-content p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.center-text {
+    text-align: center;
+    color: var(--muted);
+    margin-top: 18px;
+}
+
+.subject {
+    margin: 22px 0;
+}
+
+.subject-title {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+
+.bar {
+    height: 10px;
+    background: #343b5d;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.bar span {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: 20px;
+    background: linear-gradient(90deg,#9271ff,#39caff);
+    transition: width 1.6s ease;
+}
+
+.tasks {
+    margin-top: 22px;
+}
+
+.task-input {
+    display: flex;
+    gap: 12px;
+}
+
+.task-input input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid #505578;
+    background: #242b4b;
+    border-radius: 10px;
+    color: white;
+    outline: none;
+}
+
+.task-input button {
+    padding: 13px 22px;
+    background: linear-gradient(100deg,#795bff,#4775ff);
+    color: white;
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+#taskList {
+    list-style: none;
+    margin-top: 18px;
+}
+
+#taskList li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 13px;
+    background: rgba(125,120,200,.12);
+    border-radius: 10px;
+    margin-top: 10px;
+    animation: reveal .3s;
+}
+
+#taskList li.done span {
+    text-decoration: line-through;
+    opacity: .5;
+}
+
+.task-actions {
+    display: flex;
+    gap: 7px;
+}
+
+.task-actions button {
+    border: none;
+    padding: 8px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+    color: white;
+}
+
+.complete { background: #238e70; }
+.delete { background: #e34e70; }
+
+footer {
+    text-align: center;
+    padding: 35px;
+    color: var(--muted);
+}
+
+@keyframes reveal {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width:1100px) {
+    .stats { grid-template-columns: repeat(2,1fr); }
+}
+
+@media(max-width:750px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .brand { margin-bottom: 15px; }
+
+    .menu-title { display: none; }
+
+    .sidebar a {
+        display: inline-block;
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .sidebar button {
+        margin-top: 10px;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 22px 15px;
+    }
+
+    .middle {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:450px) {
+    .stats { grid-template-columns: 1fr; }
+    .topbar h2 { font-size: 19px; }
+    .hero { padding: 25px; }
+    .task-input { flex-direction: column; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="ambient glow1"></div>
+<div class="ambient glow2"></div>
+
+<aside class="sidebar">
+    <div class="brand">✦ Edu<span>Track</span></div>
+
+    <div class="menu-title">MAIN MENU</div>
+    <a class="active" href="#home">⌂ Dashboard</a>
+    <a href="#stats">▣ Overview</a>
+    <a href="#performance">◉ Performance</a>
+    <a href="#tasks">☑ My Tasks</a>
+
+    <div class="menu-title">PREFERENCES</div>
+    <button id="themeBtn">☀️ Switch Theme</button>
+</aside>
+
+<main class="main">
+
+    <header class="topbar">
+        <div>
+            <h2>Dashboard Overview</h2>
+            <p>Welcome back! Let's achieve something great today.</p>
+        </div>
+        <div class="avatar">S</div>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>Hey Student, Welcome Back! 🚀</h1>
+        <p>Your future is created by what you do today.<br>
+        Keep learning. Keep growing. Keep winning!</p>
+        <button onclick="document.getElementById('tasks').scrollIntoView({behavior:'smooth'})">
+            Explore Dashboard →
+        </button>
+    </section>
+
+    <div class="section-heading" id="stats">
+        <h2>⚡ Your Statistics</h2>
+        <small>Academic overview</small>
+    </div>
+
+    <section class="stats">
+
+        <div class="card">
+            <div class="card-icon">📚</div>
+            <h3>Total Subjects</h3>
+            <h2 class="counter" data-target="6">0</h2>
+            <small>↑ Current semester</small>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">📅</div>
+            <h3>Attendance</h3>
+            <h2 class="counter" data-target="92" data-suffix="%">0</h2>
+            <small>↑ Excellent progress</small>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🏆</div>
+            <h3>Average Score</h3>
+            <h2 class="counter" data-target="88" data-suffix="%">0</h2>
+            <small>↑ Great performance</small>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">✅</div>
+            <h3>Tasks Completed</h3>
+            <h2 id="completedCount">0</h2>
+            <small>Keep moving forward</small>
+        </div>
+
+    </section>
+
+    <div class="section-heading" id="performance">
+        <h2>📊 Performance Analytics</h2>
+        <small>Sample academic data</small>
+    </div>
+
+    <section class="middle">
+
+        <div class="panel">
+            <h2>Attendance Progress</h2>
+
+            <div class="circle-wrap">
+                <div class="circle" id="attendanceCircle">
+                    <div class="circle-content">
+                        <strong>92%</strong>
+                        <p>Attendance</p>
+                    </div>
+                </div>
+            </div>
+
+            <p class="center-text">Excellent! Keep it up 🔥</p>
+        </div>
+
+        <div class="panel">
+            <h2>Subject Performance</h2>
+
+            <div class="subject">
+                <div class="subject-title">
+                    <span>Computer Science</span><b>90%</b>
+                </div>
+                <div class="bar"><span data-width="90%"></span></div>
+            </div>
+
+            <div class="subject">
+                <div class="subject-title">
+                    <span>Mathematics</span><b>85%</b>
+                </div>
+                <div class="bar"><span data-width="85%"></span></div>
+            </div>
+
+            <div class="subject">
+                <div class="subject-title">
+                    <span>Java Programming</span><b>95%</b>
+                </div>
+                <div class="bar"><span data-width="95%"></span></div>
+            </div>
+
+            <div class="subject">
+                <div class="subject-title">
+                    <span>Computer Architecture</span><b>82%</b>
+                </div>
+                <div class="bar"><span data-width="82%"></span></div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="panel tasks" id="tasks">
+        <h2>📝 Smart Task Manager</h2>
+
+        <div class="task-input">
+            <input id="taskInput" placeholder="Enter your daily task...">
+            <button id="addBtn">+ Add Task</button>
+        </div>
+
+        <ul id="taskList"></ul>
+    </section>
+
+    <footer>
+        © 2026 EduTrack | Designed with ❤️ using HTML, CSS & JavaScript
+    </footer>
+
+</main>
+
+<script>
+const input = document.getElementById("taskInput");
+const list = document.getElementById("taskList");
+
+let tasks = JSON.parse(localStorage.getItem("eduTasks")) || [];
+
+function saveTasks() {
+    localStorage.setItem("eduTasks", JSON.stringify(tasks));
+}
+
+function renderTasks() {
+    list.innerHTML = "";
+
+    tasks.forEach((task,index) => {
+        const li = document.createElement("li");
+
+        if(task.done) li.classList.add("done");
+
+        const span = document.createElement("span");
+        span.textContent = task.text;
+
+        const actions = document.createElement("div");
+        actions.className = "task-actions";
+
+        const complete = document.createElement("button");
+        complete.className = "complete";
+        complete.textContent = task.done ? "Undo" : "Done";
+
+        complete.onclick = () => {
+            tasks[index].done = !tasks[index].done;
+            saveTasks();
+            renderTasks();
+        };
+
+        const remove = document.createElement("button");
+        remove.className = "delete";
+        remove.textContent = "Delete";
+
+        remove.onclick = () => {
+            tasks.splice(index,1);
+            saveTasks();
+            renderTasks();
+        };
+
+        actions.append(complete,remove);
+        li.append(span,actions);
+        list.appendChild(li);
+    });
+
+    document.getElementById("completedCount").textContent =
+        tasks.filter(t => t.done).length;
+}
+
+function addTask() {
+    const value = input.value.trim();
+
+    if(!value) {
+        alert("Please enter your task!");
+        return;
+    }
+
+    tasks.push({text:value,done:false});
+    input.value = "";
+
+    saveTasks();
+    renderTasks();
+}
+
+document.getElementById("addBtn").onclick = addTask;
+
+input.addEventListener("keydown",e => {
+    if(e.key === "Enter") addTask();
+});
+
+// Theme switch
+const themeBtn = document.getElementById("themeBtn");
+
+if(localStorage.getItem("eduTheme") === "light") {
+    document.body.classList.add("light");
+    themeBtn.textContent = "🌙 Dark Mode";
+}
+
+themeBtn.onclick = () => {
+    document.body.classList.toggle("light");
+
+    const light = document.body.classList.contains("light");
+
+    localStorage.setItem("eduTheme",light ? "light" : "dark");
+    themeBtn.textContent = light ? "🌙 Dark Mode" : "☀️ Light Mode";
+};
+
+// Animated counters
+document.querySelectorAll(".counter").forEach(counter => {
+    const target = Number(counter.dataset.target);
+    const suffix = counter.dataset.suffix || "";
+    let current = 0;
+
+    const step = Math.max(1,Math.ceil(target/60));
+
+    const timer = setInterval(() => {
+        current = Math.min(current + step,target);
+        counter.textContent = current + suffix;
+
+        if(current >= target) clearInterval(timer);
+    },25);
+});
+
+// Animate attendance circle
+setTimeout(() => {
+    document.getElementById("attendanceCircle").style.background =
+        "conic-gradient(#9b7aff 0deg,#35caff 331deg,#303550 331deg)";
+},300);
+
+// Animate subject bars
+setTimeout(() => {
+    document.querySelectorAll(".bar span").forEach(bar => {
+        bar.style.width = bar.dataset.width;
+    });
+},300);
+
+renderTasks();
+</script>
+
+</body>
+</html>
