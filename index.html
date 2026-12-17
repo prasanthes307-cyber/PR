@@ -1,0 +1,363 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduTrack Dashboard</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #0d1024;
+    color: white;
+    min-height: 100vh;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 7%;
+    background: #151936;
+    border-bottom: 1px solid #292e52;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #a995ff;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #a995ff;
+}
+
+.hero {
+    padding: 65px 7% 35px;
+    animation: slide 1s ease;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.hero h1 span {
+    color: #a995ff;
+}
+
+.hero p {
+    color: #a5a9c5;
+    line-height: 1.7;
+}
+
+.dashboard {
+    padding: 25px 7%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.card {
+    background: linear-gradient(145deg,#20264c,#171b38);
+    padding: 28px;
+    border-radius: 18px;
+    border: 1px solid #343b68;
+    transition: .4s;
+    animation: slide 1s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: #a995ff;
+    box-shadow: 0 10px 35px #7058ff30;
+}
+
+.card .emoji {
+    font-size: 35px;
+}
+
+.card h3 {
+    color: #b8bbd3;
+    margin: 15px 0;
+}
+
+.card h2 {
+    font-size: 32px;
+    color: #a995ff;
+}
+
+.section {
+    margin: 35px 7%;
+    padding: 30px;
+    background: #171b38;
+    border-radius: 18px;
+    border: 1px solid #343b68;
+}
+
+.section h2 {
+    margin-bottom: 20px;
+}
+
+.progress {
+    background: #343957;
+    height: 13px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 12px 0 25px;
+}
+
+.progress div {
+    height: 100%;
+    background: linear-gradient(90deg,#7058ff,#d17cff);
+    border-radius: 20px;
+    animation: fill 2s ease;
+}
+
+.taskbox {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    background: #292f54;
+    color: white;
+}
+
+button {
+    background: #8b72ff;
+    color: white;
+    padding: 13px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    background: #a995ff;
+    transform: scale(1.04);
+}
+
+li {
+    list-style: none;
+    background: #252b4c;
+    margin: 10px 0;
+    padding: 14px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+}
+
+li span {
+    cursor: pointer;
+}
+
+li.done span {
+    text-decoration: line-through;
+    opacity: .5;
+}
+
+.delete {
+    background: #e94e70;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #9298b8;
+}
+
+@keyframes slide {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fill {
+    from { width: 0; }
+}
+
+@media(max-width:800px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav a {
+        margin: 7px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🎓 EduTrack</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#performance">Performance</a>
+        <a href="#tasks">Tasks</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h1>Welcome Back, <span>Student!</span> 👋</h1>
+    <p>Your learning journey starts here. Track your progress<br>
+    and achieve your academic goals.</p>
+</section>
+
+<section class="dashboard">
+
+    <div class="card">
+        <div class="emoji">📚</div>
+        <h3>Total Subjects</h3>
+        <h2>06</h2>
+    </div>
+
+    <div class="card">
+        <div class="emoji">📅</div>
+        <h3>Attendance</h3>
+        <h2>92%</h2>
+    </div>
+
+    <div class="card">
+        <div class="emoji">🏆</div>
+        <h3>Average Score</h3>
+        <h2>88%</h2>
+    </div>
+
+</section>
+
+<section class="section" id="performance">
+    <h2>📊 Academic Performance</h2>
+
+    <p>Computer Science - 90%</p>
+    <div class="progress"><div style="width:90%"></div></div>
+
+    <p>Mathematics - 85%</p>
+    <div class="progress"><div style="width:85%"></div></div>
+
+    <p>Java Programming - 95%</p>
+    <div class="progress"><div style="width:95%"></div></div>
+
+</section>
+
+<section class="section" id="tasks">
+    <h2>📝 My Daily Tasks</h2>
+
+    <div class="taskbox">
+        <input id="taskInput" placeholder="Enter your task...">
+        <button onclick="addTask()">Add +</button>
+    </div>
+
+    <ul id="taskList"></ul>
+</section>
+
+<footer>
+    © 2026 EduTrack | Smart Student Dashboard
+</footer>
+
+<script>
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+function saveTasks() {
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+}
+
+function renderTasks() {
+    const list = document.getElementById("taskList");
+    list.innerHTML = "";
+
+    tasks.forEach((task, index) => {
+        const li = document.createElement("li");
+
+        const span = document.createElement("span");
+        span.textContent = task.text;
+
+        if(task.done) li.classList.add("done");
+
+        span.onclick = () => {
+            tasks[index].done = !tasks[index].done;
+            saveTasks();
+            renderTasks();
+        };
+
+        const btn = document.createElement("button");
+        btn.textContent = "Delete";
+        btn.className = "delete";
+
+        btn.onclick = () => {
+            tasks.splice(index, 1);
+            saveTasks();
+            renderTasks();
+        };
+
+        li.append(span, btn);
+        list.appendChild(li);
+    });
+}
+
+function addTask() {
+    const input = document.getElementById("taskInput");
+    const value = input.value.trim();
+
+    if(value === "") {
+        alert("Please enter a task!");
+        return;
+    }
+
+    tasks.push({text: value, done: false});
+    input.value = "";
+
+    saveTasks();
+    renderTasks();
+}
+
+document.getElementById("taskInput")
+.addEventListener("keydown", function(e) {
+    if(e.key === "Enter") addTask();
+});
+
+renderTasks();
+</script>
+
+</body>
+</html>
